@@ -1,16 +1,17 @@
 {
-  "name": "@therealjsmastery/jsm-hq",
+  "name": "hivewright",
   "version": "0.7.7",
-  "description": "Run a team of AI coding agents (Claude Code, Codex) on your repo in Docker Sandboxes, and watch them work in a pixel-art office.",
+  "private": true,
+  "description": "A team of AI coding agents (Claude Code, Codex) on your repo, in Docker Sandboxes. A fork of JSM HQ.",
   "license": "MIT",
   "type": "module",
-  "homepage": "https://github.com/jsmastery-pro/jsm-hq#readme",
+  "homepage": "https://github.com/beukodev/hivewright#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jsmastery-pro/jsm-hq.git"
+    "url": "git+https://github.com/beukodev/hivewright.git"
   },
   "bugs": {
-    "url": "https://github.com/jsmastery-pro/jsm-hq/issues"
+    "url": "https://github.com/beukodev/hivewright/issues"
   },
   "keywords": [
     "ai",
@@ -28,10 +29,7 @@
     "developer-tools"
   ],
   "bin": {
-    "jsm-hq": "bin/jsm-hq.mjs"
-  },
-  "publishConfig": {
-    "access": "public"
+    "hivewright": "bin/jsm-hq.mjs"
   },
   "files": [
     "bin",

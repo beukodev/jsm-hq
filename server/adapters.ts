@@ -6,6 +6,7 @@ import { agentWrite } from "./lib/agentFs";
 import type { AgentCli, AgentConfig, HqConfig } from "../src/data/types";
 import { adoptRoleFile, excludeFromGit, HOOK_SCRIPT, type RoleExtras, hookCommand, hookScriptFor, hqUrl, MCP_CONFIG, roleMd, writeClaudeFiles, writeHookScript } from "./agentFiles";
 import { run } from "./lib/exec";
+import { BRAND } from "../src/data/brand";
 
 export interface Launch {
   sbxAgent: string; // agent name for `sbx run`
@@ -47,7 +48,7 @@ export function codexConfig(agent: AgentConfig, cfg: HqConfig, token: string, di
   const url = hqUrl(agent, cfg.project.hqPort);
   const script = hookScriptFor(agent, dir);
   const lines = [
-    "# Written by JSM HQ for this agent (git-excluded). Codex loads it once you trust this folder.",
+    `# Written by ${BRAND} for this agent (git-excluded). Codex loads it once you trust this folder.`,
     `developer_instructions = ${t(roleMd(agent, cfg, extras))}`,
     "",
     "[features]",

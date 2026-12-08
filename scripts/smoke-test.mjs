@@ -5,7 +5,7 @@
 //   node scripts/smoke-test.mjs <path/to/package.tgz> [port]
 
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -54,7 +54,8 @@ try {
 } catch (e) {
   fail(`npm install failed:\n${e.stdout ?? ""}${e.stderr ?? ""}`);
 }
-const pkgRoot = join(app, "node_modules", "@therealjsmastery", "jsm-hq");
+const pkgName = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).name;
+const pkgRoot = join(app, "node_modules", ...pkgName.split("/"));
 const bin = join(pkgRoot, "bin", "jsm-hq.mjs");
 step(`version ${sh(process.execPath, [bin, "--version"]).trim()}`);
 

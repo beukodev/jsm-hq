@@ -1,18 +1,23 @@
 import type { SimSpeed } from "../../data/source";
 import { officeActions, selectAttention, useOffice } from "../../store/office";
 import { ui, useUi } from "../../store/ui";
+import { BRAND } from "../../data/brand";
 
 const SPEEDS: SimSpeed[] = [1, 2, 4];
 
 function Logo() {
   return (
     <svg className="h-[30px] w-[30px] shrink-0" viewBox="0 0 10 10" shapeRendering="crispEdges" aria-hidden>
+      {/* Hivewright: a pixel honeycomb cell with a bee stripe. */}
+      <rect x="3" y="0" width="4" height="1" fill="#241a2e" />
       <rect x="1" y="1" width="8" height="8" fill="#241a2e" />
-      <rect x="2" y="2" width="6" height="6" fill="#29adff" />
-      <rect x="3" y="3" width="1" height="2" fill="#fff6e9" />
-      <rect x="6" y="3" width="1" height="2" fill="#fff6e9" />
-      <rect x="3" y="6" width="4" height="1" fill="#1d2b53" />
-      <rect x="4" y="0" width="2" height="1" fill="#ffec27" />
+      <rect x="0" y="3" width="10" height="4" fill="#241a2e" />
+      <rect x="3" y="9" width="4" height="1" fill="#241a2e" />
+      <rect x="3" y="1" width="4" height="8" fill="#ffa300" />
+      <rect x="2" y="2" width="6" height="6" fill="#ffa300" />
+      <rect x="1" y="3" width="8" height="4" fill="#ffec27" />
+      <rect x="2" y="4" width="6" height="2" fill="#ffa300" />
+      <rect x="4" y="3" width="2" height="4" fill="#241a2e" />
     </svg>
   );
 }
@@ -44,7 +49,7 @@ export function TopBar() {
     <header className="panel fixed left-4 right-4 top-[10px] z-10 flex h-[50px] items-center gap-3 px-3 xl:gap-4">
       <div className="flex min-w-0 items-center gap-2.5">
         <Logo />
-        <b className="whitespace-nowrap text-[22px] font-bold tracking-[0.02em]">JSM HQ</b>
+        <b className="whitespace-nowrap text-[22px] font-bold tracking-[0.02em]">{BRAND}</b>
         {!live && (
           <span className="chip shrink-0 text-[12px]" style={{ ["--c" as string]: "#ffec27" }} title="Running on mock data. Start the real HQ with `pnpm dev:hq`.">
             Demo data
